@@ -24,3 +24,31 @@
   width:100%;
   height:100%;
 }
+
+.iosImport{
+  padding:12px;
+  display:flex;
+  flex-direction:column;
+  gap:10px;
+}
+.iosImport p{
+  margin:0;
+}
+.plainFile{
+  display:block;
+  width:100%;
+  color:#e8edf5;
+  background:#0b111a;
+  border:1px solid #2997ff;
+  border-radius:10px;
+  padding:14px;
+  font-size:16px;
+}
+.plainFile::file-selector-button{
+  background:#112236;
+  color:#e8edf5;
+  border:1px solid #2997ff;
+  border-radius:8px;
+  padding:9px 12px;
+  margin-right:10px;
+}

@@ -263,17 +263,26 @@ export default function Home(){
     <aside className="side">
       <div className="brand">
         <div className="logo">〽</div>
-        <div><b>GPW Terminal</b><span>IPAD IMPORT FIX</span></div>
+        <div><b>GPW Terminal</b><span>IOS SAFE IMPORT</span></div>
       </div>
 
       <div className="panel">
         <h2>Import Excela</h2>
         <div className="pad">
-          <div className="uploadBox">
-            <Upload size={18}/>
-            <b>Wybierz plik z aplikacji Pliki</b>
-            <small>CSV z Numbers albo XLSX z Excela</small>
-            <input className="nativeFile" type="file" accept=".csv,.tsv,.txt,.xlsx,.xls,text/csv,application/vnd.openxmlformats-officedocument.spreadsheetml.sheet" onChange={e=>e.target.files?.[0] && importExcel(e.target.files[0])}/>
+          <div className="iosImport">
+            <p><b>Import na iPhone/iPad</b></p>
+            <p className="muted">Najpierw w Numbers: Udostępnij / Eksportuj → CSV → Zapisz w Plikach.</p>
+            <input
+              className="plainFile"
+              type="file"
+              onChange={e=>{
+                const f = e.target.files && e.target.files[0];
+                if(f) importExcel(f);
+              }}
+            />
+            <button className="wide" type="button" onClick={()=>document.querySelector(".plainFile")?.click()}>
+              <Upload size={15}/> Otwórz aplikację Pliki
+            </button>
           </div>
           <p className="muted">{importInfo || "Numbers: Plik → Eksportuj do → CSV. Obsługiwane: CSV, TSV, XLSX."}</p>
         </div>
