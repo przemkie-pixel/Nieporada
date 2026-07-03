@@ -71,7 +71,7 @@ export default function Home(){
     const lower = name.toLowerCase();
 
     if(lower.endsWith(".numbers")){
-      setImportInfo("Plik .numbers nie jest czytelny bezpośrednio w przeglądarce. W Numbers wybierz: Plik → Eksportuj do → CSV i wgraj plik .csv.");
+      setImportInfo("Na iPadzie wybierz CSV wyeksportowany z Numbers: Plik → Eksportuj do → CSV. Pliku .numbers przeglądarka nie czyta bezpośrednio.");
       return;
     }
 
@@ -263,16 +263,18 @@ export default function Home(){
     <aside className="side">
       <div className="brand">
         <div className="logo">〽</div>
-        <div><b>GPW Terminal</b><span>NUMBERS READY</span></div>
+        <div><b>GPW Terminal</b><span>IPAD IMPORT FIX</span></div>
       </div>
 
       <div className="panel">
         <h2>Import Excela</h2>
         <div className="pad">
-          <label className="upload">
-            <Upload size={15}/> Importuj z Numbers / Excel
-            <input type="file" accept=".csv,.tsv,.txt,.xlsx,.xls,.numbers" onChange={e=>e.target.files?.[0] && importExcel(e.target.files[0])}/>
-          </label>
+          <div className="uploadBox">
+            <Upload size={18}/>
+            <b>Wybierz plik z aplikacji Pliki</b>
+            <small>CSV z Numbers albo XLSX z Excela</small>
+            <input className="nativeFile" type="file" accept=".csv,.tsv,.txt,.xlsx,.xls,text/csv,application/vnd.openxmlformats-officedocument.spreadsheetml.sheet" onChange={e=>e.target.files?.[0] && importExcel(e.target.files[0])}/>
+          </div>
           <p className="muted">{importInfo || "Numbers: Plik → Eksportuj do → CSV. Obsługiwane: CSV, TSV, XLSX."}</p>
         </div>
       </div>

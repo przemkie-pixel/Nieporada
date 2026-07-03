@@ -1,40 +1,29 @@
-# GPW Terminal Portfolio AI — Numbers Ready
+# GPW Terminal Portfolio AI — iPad Import Fix
 
-Wersja z importem pod Apple Numbers.
+Wersja z naprawionym importem na iPadzie/iPhonie.
 
-## Jak importować z Numbers
+## Import z Apple Numbers
 
-Apple Numbers nie jest stabilnie czytelny bezpośrednio w przeglądarce jako `.numbers`.
-
-Dlatego użyj:
-
-1. Otwórz arkusz w Apple Numbers.
-2. Kliknij `Plik`.
-3. `Eksportuj do`.
-4. Wybierz `CSV`.
-5. Wgraj plik `.csv` w aplikacji.
+Na iPadzie/iPhonie najlepiej:
+1. Otwórz arkusz w Numbers.
+2. Plik / Udostępnij / Eksportuj.
+3. Wybierz CSV.
+4. Zapisz w aplikacji Pliki.
+5. W aplikacji GPW Terminal kliknij `Wybierz plik z aplikacji Pliki`.
 
 ## Obsługiwane formaty
 
-- `.csv` z Numbers
-- `.tsv`
-- `.txt`
-- `.xlsx`
-- `.xls`
+- CSV z Numbers
+- TSV
+- TXT
+- XLSX
+- XLS
 
-Jeśli wrzucisz `.numbers`, aplikacja pokaże instrukcję eksportu do CSV.
+Plik `.numbers` nie jest czytelny bezpośrednio w przeglądarce, dlatego używamy eksportu CSV.
 
-## Funkcje
+## Deploy
 
-- Import portfela z Numbers/CSV
-- Import Excela
-- Portfolio heatmap
-- AI Portfolio Manager
-- P/L i ekspozycja
-- AI Score dla pozycji
-- Canvas candlestick chart
-- Vercel API `/api/market`
-
+Wrzuć zawartość folderu na GitHub i poczekaj na redeploy Vercel.
 Nie wrzucaj `node_modules`.
 
 To nie jest porada inwestycyjna.
